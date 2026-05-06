@@ -27,14 +27,16 @@
 <br><br>
 
 [![Project Page](https://img.shields.io/badge/Project-Page-blue)](https://stream-r1.github.io/)
-[![Paper](https://img.shields.io/badge/Paper-arXiv-red)](#) <!-- arXiv link to be added -->
-[![Models](https://img.shields.io/badge/🤗_Models-Coming_soon-yellow)](#)
+[![Paper](https://img.shields.io/badge/Paper-arXiv-red)](https://arxiv.org/abs/2605.03849)
+[![Models](https://img.shields.io/badge/🤗_Models-FrameX--AI%2FStream--R1-yellow)](https://huggingface.co/FrameX-AI/Stream-R1)
 
 </div>
 
 ## Overview
 
 > **TL;DR**: Existing distribution-matching distillation (DMD) methods for streaming video diffusion treat every rollout, frame, and pixel as equally informative supervision. **Stream-R1** instead reweights the DMD objective along two complementary axes — *Inter-Reliability* across rollouts and *Intra-Perplexity* across spatiotemporal regions — with a single shared video reward model. The student concentrates updates where the local reward landscape has not yet flattened, converging to the teacher's high-quality mode rather than its full mixture, and surpasses the multi-step Wan2.1 teacher on VBench Total/Semantic at **23.1 FPS** with no architectural change and zero inference overhead.
+
+Qualitative results across 30 s / 60 s / 2 min / 3 min: <https://stream-r1.github.io/#duration>.
 
 ### Method
 
@@ -70,7 +72,7 @@ Saliency from the three axes is fused with an adaptive softmax weighting that al
 ## Installation
 
 ```bash
-git clone https://github.com/wangbei1/Stream-R1.git
+git clone https://github.com/FrameX-AI/Stream-R1.git
 cd Stream-R1
 
 conda create -n stream_r1 python=3.10
@@ -83,7 +85,7 @@ pip install -e .
 
 ## Pretrained Checkpoints
 
-Required for **training** (teacher / reward / init):
+Required for **training** (teacher / reward / init) and **inference** (Stream-R1):
 
 | Model | Download |
 |-------|----------|
@@ -91,7 +93,7 @@ Required for **training** (teacher / reward / init):
 | Wan2.1-T2V-1.3B | [Hugging Face](https://huggingface.co/Wan-AI/Wan2.1-T2V-1.3B) |
 | Wan2.1-T2V-14B | [Hugging Face](https://huggingface.co/Wan-AI/Wan2.1-T2V-14B) |
 | ODE Initialization | [Hugging Face](https://huggingface.co/gdhe17/Self-Forcing/blob/main/checkpoints/ode_init.pt) |
-| **Stream-R1 (T2V-1.3B)** | **Coming soon** — pretrained weights will be released here. |
+| **Stream-R1 (T2V-1.3B)** | **[Hugging Face](https://huggingface.co/FrameX-AI/Stream-R1)** |
 
 After downloading:
 ```
@@ -99,11 +101,11 @@ checkpoints/
 ├── Videoreward/
 ├── Wan2.1-T2V-1.3B/
 ├── Wan2.1-T2V-14B/
-├── Stream-R1-T2V-1.3B/   # (will be added once uploaded)
+├── Stream-R1-T2V-1.3B/
 └── ode_init.pt
 ```
 
-Or run the helper (downloads everything except the not-yet-released Stream-R1 weights):
+Or run the helper:
 ```bash
 pip install "huggingface_hub[cli]"
 bash download_checkpoints.sh
@@ -111,8 +113,10 @@ bash download_checkpoints.sh
 
 ## Inference
 
-> Stream-R1 weights are not yet released. Once uploaded, place them at
-> `checkpoints/Stream-R1-T2V-1.3B/stream_r1.pt` (any filename works — pass it via `--checkpoint_path`). Until then, you can run inference using a checkpoint produced by your own training run (`output/<timestamp>_stream_r1/checkpoint_model_*/generator.pt`).
+Place the released Stream-R1 weights at `checkpoints/Stream-R1-T2V-1.3B/stream_r1.pt`
+(any filename works — pass it via `--checkpoint_path`). You can also run inference
+on a checkpoint produced by your own training run
+(`output/<timestamp>_stream_r1/checkpoint_model_*/generator.pt`).
 
 ```bash
 # 5-second video
@@ -193,11 +197,11 @@ Project page and qualitative results: <https://stream-r1.github.io/>
 
 ## Citation
 
-A BibTeX entry will be added once the arXiv preprint is online.
+A BibTeX entry will be added shortly. In the meantime please cite via the arXiv preprint at <https://arxiv.org/abs/2605.03849>.
 
 ## Acknowledgements
 
-Built on [CausVid](https://github.com/tianweiy/CausVid), [Self Forcing](https://github.com/guandeh17/Self-Forcing), [Infinite Forcing](https://github.com/SOTAMak1r/Infinite-Forcing), [Wan2.1](https://github.com/Wan-Video/Wan2.1), and [VideoAlign](https://github.com/KlingTeam/VideoAlign). Stream-R1 is built on top of the Reward Forcing codebase, extending it with the Inter-Reliability / Intra-Perplexity formulation.
+Built on [CausVid](https://github.com/tianweiy/CausVid), [Self Forcing](https://github.com/guandeh17/Self-Forcing), [Wan2.1](https://github.com/Wan-Video/Wan2.1), and [VideoAlign](https://github.com/KlingTeam/VideoAlign). Stream-R1 extends the Reward Forcing codebase with the Inter-Reliability / Intra-Perplexity formulation.
 
 ## License
 
